@@ -1,0 +1,243 @@
+{
+  "name": "Holosol Pulse 4-Vector Monitor & Arena EV Scanner (HTTP)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Every 5 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Manual Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://holosol.xyz/pulse/api/snapshot",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Fetch Holosol Pulse Snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const snap = $input.first().json;\nconst onchain = snap.onchain || {};\nconst toro = onchain.toroSol || {};\nconst gamestate = snap.gamestate || {};\nconst players = snap.players || {};\nconst outsideHttp = (players.httpSplit && players.httpSplit.outside) || {};\nconst topPlay = Array.isArray(gamestate.topPlays) && gamestate.topPlays.length > 0 ? gamestate.topPlays[0] : null;\n\nconst summary = {\n  generatedAt: snap.generatedAt || new Date().toISOString(),\n  pulseUrl: 'https://holosol.xyz/pulse',\n  claimUrl: 'https://holosol.xyz/x402/claim',\n  solanaSlot: onchain.solanaSlot ?? null,\n  evmSynced: `${onchain.evmSyncedCount ?? 0}/${onchain.evmTotalCount ?? 13}`,\n  toroSolNavSol: toro.navFloorSol ?? null,\n  toroSolSpotSol: toro.orcaSpotSol ?? null,\n  toroSolSpreadBps: toro.floorVsSpotSpreadBps ?? null,\n  toroSolTransferFeeBps: toro.transferFeeBps ?? null,\n  playableGames: `${gamestate.playableGamesCount ?? 0}/${gamestate.totalVerifiableGames ?? 0}`,\n  outsideOnchainCount: players.outsideOnchainCount ?? 0,\n  outsideCallersPerHr: outsideHttp.callersPerHr ?? 0,\n  outside402PerHr: outsideHttp.challenges402PerHr ?? 0,\n  topPlay: topPlay\n    ? {\n        gameId: topPlay.gameId,\n        displayTitle: topPlay.displayTitle,\n        evBps: topPlay.evBps,\n        netAprPct: topPlay.netAprPct,\n        priceUsd: topPlay.priceUsd,\n        endpoint: topPlay.endpoint,\n      }\n    : null,\n  alertTriggered:\n    (players.outsideOnchainCount ?? 0) > 0 ||\n    (topPlay && Number(topPlay.evBps || 0) >= 500),\n};\n\nreturn [{ json: summary }];"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000004",
+      "name": "Extract 4-Vector Signal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-alert",
+              "leftValue": "={{ $json.alertTriggered }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000005",
+      "name": "High EV or Outside Signal?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        980,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://holosol.xyz/api/x402/arena",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000006",
+      "name": "Fetch Full Arena Scoreboard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1240,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://holosol.xyz/x402/claim",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000007",
+      "name": "Fetch Zero-SDK Claim Terms",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1240,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Every 5 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Fetch Holosol Pulse Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Run": {
+      "main": [
+        [
+          {
+            "node": "Fetch Holosol Pulse Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Holosol Pulse Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Extract 4-Vector Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract 4-Vector Signal": {
+      "main": [
+        [
+          {
+            "node": "High EV or Outside Signal?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High EV or Outside Signal?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Full Arena Scoreboard",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Zero-SDK Claim Terms",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1.0.0",
+  "meta": {
+    "instanceId": "holosol-skills-pulse-monitor"
+  },
+  "tags": [
+    {
+      "name": "holosol"
+    },
+    {
+      "name": "x402"
+    },
+    {
+      "name": "solana"
+    }
+  ]
+}

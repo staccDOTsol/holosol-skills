@@ -1,0 +1,143 @@
+{
+  "name": "Holosol AI Agent with Streamable HTTP MCP Tools (SuperRPC + Pulse + FTL)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000001",
+      "name": "When Chat Message Received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a Solana and 13-chain EVM on-chain operations agent powered by Holosol MCP servers. Use Holosol Pulse MCP (https://holosol.xyz/pulse/mcp) for live 4-vector telemetry and toroSOL NAV, Holosol SuperRPC MCP (https://holosol.xyz/mcp) for 14-chain RPC, /x402/claim session unlock, Arena allocation, and HX402 T22 verification, and FTL Composer MCP (https://ftl.holosol.xyz/mcp) for 37-DEX LP scanning and unsigned atomic lp-zap v4 builders. Never request private keys or claim to broadcast transactions."
+        }
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000002",
+      "name": "Holosol Operations Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        520,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://holosol.xyz/mcp",
+        "serverTransport": "httpStreamable",
+        "include": "all"
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000003",
+      "name": "Holosol SuperRPC & Arena MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        380,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://holosol.xyz/pulse/mcp",
+        "serverTransport": "httpStreamable",
+        "include": "all"
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000004",
+      "name": "Holosol Pulse 4-Vector MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        600,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://ftl.holosol.xyz/mcp",
+        "serverTransport": "httpStreamable",
+        "include": "all"
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000005",
+      "name": "FTL 37-DEX Composer MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        820,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "When Chat Message Received": {
+      "main": [
+        [
+          {
+            "node": "Holosol Operations Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Holosol SuperRPC & Arena MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "Holosol Operations Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Holosol Pulse 4-Vector MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "Holosol Operations Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FTL 37-DEX Composer MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "Holosol Operations Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1.0.0",
+  "meta": {
+    "instanceId": "holosol-skills-mcp-agent"
+  },
+  "tags": [
+    {
+      "name": "holosol"
+    },
+    {
+      "name": "mcp"
+    },
+    {
+      "name": "ai-agent"
+    }
+  ]
+}

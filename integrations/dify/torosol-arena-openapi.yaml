@@ -1,0 +1,224 @@
+openapi: 3.0.3
+info:
+  title: toroSOL Monotonic LST & Verifiable x402 Games API
+  description: >-
+    Dify-ready OpenAPI 3.0.3 tool schema for torosol.fun (https://torosol.fun):
+    live toroSOL Sanctum StakePool NAV floor, Orca CLMM spot spread, searcher
+    bounties, and verifiable x402 capital games. Reuse any Holosol session
+    minted at https://holosol.xyz/x402/claim via X-Holosol-Session.
+  version: 1.0.0
+  contact:
+    name: toroSOL
+    url: https://torosol.fun
+servers:
+  - url: https://torosol.fun
+    description: toroSOL Production API
+security: []
+components:
+  securitySchemes:
+    HolosolSessionHeader:
+      type: apiKey
+      in: header
+      name: X-Holosol-Session
+      description: Universal hs_... session token minted via POST https://holosol.xyz/x402/claim
+  schemas:
+    FloorArbRequest:
+      type: object
+      properties:
+        tradeSol:
+          type: number
+          default: 1
+          description: Trade size in SOL
+        payer:
+          type: string
+          description: Optional Solana wallet pubkey for unsigned V0 tx build
+        slippageBps:
+          type: integer
+          default: 100
+          description: Slippage tolerance in bps
+        fallbackDirectNavMint:
+          type: boolean
+          default: false
+          description: Allow fallback to direct 0% fee Sanctum StakePool DepositSol mint
+    ClmmRangeRequest:
+      type: object
+      properties:
+        pool:
+          type: string
+          enum:
+            - sol-toro
+            - usdc-toro
+          default: sol-toro
+          description: Target Orca CLMM pool
+        capitalSol:
+          type: number
+          default: 2
+          description: Capital size in SOL
+        widthBps:
+          type: integer
+          default: 500
+          description: Range width in basis points
+        payer:
+          type: string
+          description: Optional Solana wallet pubkey for unsigned V0 tx build
+    ToroKellyRequest:
+      type: object
+      properties:
+        capitalSol:
+          type: number
+          default: 5
+          description: Capital size in SOL
+        capitalUsd:
+          type: number
+          description: Optional capital size in USD
+        maxRiskBps:
+          type: integer
+          default: 100
+          description: Maximum risk budget in bps
+    StarsWarComboRequest:
+      type: object
+      properties:
+        capitalSol:
+          type: number
+          default: 5
+          description: Capital budget in SOL
+        roundTurnoverSol:
+          type: number
+          default: 25
+          description: Assumed Stars War round turnover in SOL
+        reserveSplitBps:
+          type: integer
+          default: 8000
+          description: Basis points held in toroSOL LST reserve vs active round bids
+        payer:
+          type: string
+          description: Optional Solana wallet pubkey for unsigned combo tx
+paths:
+  /api/state:
+    get:
+      operationId: getTorosolState
+      summary: Fetch live toroSOL NAV floor, epoch, TVL, and Orca pools
+      description: Returns current epoch, next scheduled Token-2022 transfer fee epoch/bps, StakePool backing, NAV floor, and Orca CLMM prices.
+      responses:
+        "200":
+          description: Live toroSOL state JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/bounties:
+    get:
+      operationId: getTorosolBounties
+      summary: Fetch live permissionless searcher bounty feed
+      description: Lists withheld Token-2022 fee balances, OOR ticks, keeper bounty pools, and RouterFeeVault opportunities.
+      responses:
+        "200":
+          description: Searcher bounties JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/x402/games:
+    get:
+      operationId: getTorosolGames
+      summary: Fetch free toroSOL verifiable x402 games scoreboard
+      description: Returns holosol.game.v1 scoreboard with playableNow flags, live EV bps, verifyCurl proofs, and Lean 4 SHA-256 hashes.
+      responses:
+        "200":
+          description: toroSOL games scoreboard JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/x402/game/floor-arb:
+    post:
+      operationId: postTorosolFloorArb
+      summary: Evaluate toroSOL NAV floor vs Orca spot spread and arb tx
+      description: Computes live spread bps net of Token-2022 transfer fee hurdle and builds optional unsigned V0 tx ($0.0002 USDC, 3 free calls/IP).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FloorArbRequest"
+      responses:
+        "200":
+          description: Floor arb analysis and optional unsigned V0 tx JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /api/x402/game/clmm-range:
+    post:
+      operationId: postTorosolClmmRange
+      summary: Compute NAV-floor-anchored Orca CLMM range ticks and APR
+      description: Computes optimal ticks and fee APR for SOL/toroSOL or USDC/toroSOL Orca CLMM pools ($0.0002 USDC, 3 free calls/IP).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClmmRangeRequest"
+      responses:
+        "200":
+          description: CLMM range analysis JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /api/x402/game/kelly-allocator:
+    post:
+      operationId: postTorosolKellyAllocator
+      summary: Run deterministic half-Kelly allocator across playable toroSOL games
+      description: Allocates capital across playable toroSOL games bounded by maxRiskBps ($0.0003 USDC, 3 free calls/IP).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ToroKellyRequest"
+      responses:
+        "200":
+          description: Deterministic half-Kelly allocation JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /api/x402/game/starswar-lst-pot:
+    post:
+      operationId: postTorosolStarsWarCombo
+      summary: Evaluate toroSOL LST + Stars War composable yield play
+      description: Combines monotonic toroSOL StakePool reserve with Stars War Last-Bidder-Wins participation ($0.0002 USDC, 3 free calls/IP).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StarsWarComboRequest"
+      responses:
+        "200":
+          description: Composable Stars War + toroSOL analysis JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required

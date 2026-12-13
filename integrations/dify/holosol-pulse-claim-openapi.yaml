@@ -1,0 +1,471 @@
+openapi: 3.0.3
+info:
+  title: Holosol Pulse & Zero-SDK x402 Claim API
+  description: >-
+    Dify-ready OpenAPI 3.0.3 tool schema for Holosol SuperRPC, live 4-vector Pulse
+    telemetry (https://holosol.xyz/pulse), Zero-SDK 14-chain plain-URL session
+    claiming (https://holosol.xyz/x402/claim), Verifiable x402 Game Arena,
+    cross-chain bridge quotes, and Token-2022 x402 verification.
+  version: 1.0.0
+  contact:
+    name: Holosol
+    url: https://holosol.xyz
+servers:
+  - url: https://holosol.xyz
+    description: Holosol Production Edge Gateway
+security: []
+components:
+  securitySchemes:
+    HolosolSessionHeader:
+      type: apiKey
+      in: header
+      name: X-Holosol-Session
+      description: Optional universal hs_... session token minted via POST /x402/claim
+  schemas:
+    JsonRpcRequest:
+      type: object
+      required:
+        - jsonrpc
+        - method
+      properties:
+        jsonrpc:
+          type: string
+          default: "2.0"
+          description: JSON-RPC version string ("2.0")
+        id:
+          type: integer
+          default: 1
+          description: Request correlation ID
+        method:
+          type: string
+          description: RPC method name (e.g. getSlot, getMultipleAccounts, eth_blockNumber, eth_getLogs)
+        params:
+          type: array
+          items: {}
+          default: []
+          description: Ordered JSON-RPC parameters array
+    ClaimRequest:
+      type: object
+      required:
+        - chain
+      properties:
+        chain:
+          type: string
+          enum:
+            - solana
+            - ethereum
+            - base
+            - arbitrum
+            - optimism
+            - polygon
+            - avalanche
+            - bnb
+            - monad
+            - sei
+            - xlayer
+            - hyperevm
+            - elysium
+            - robinhood
+          description: Chain slug where the funding transfer was confirmed
+        txSig:
+          type: string
+          description: Confirmed Solana transaction signature (required when chain is solana)
+        txHash:
+          type: string
+          description: Confirmed 0x-prefixed EVM transaction hash (required when chain is an EVM chain)
+        topUpToken:
+          type: string
+          description: Optional existing hs_... session token to top up instead of minting a new session
+    VectorAlphaRequest:
+      type: object
+      properties:
+        minEvBps:
+          type: number
+          default: 100
+          description: Minimum positive EV in basis points to include in ranked plays
+        includeRegistry:
+          type: boolean
+          default: true
+          description: Include full Solana sBPFv3 and EVM Wave 2 contract registries
+    PlayersAlphaRequest:
+      type: object
+      properties:
+        includeActivity:
+          type: boolean
+          default: true
+          description: Include recent signed on-chain activity entries
+        onlyOutside:
+          type: boolean
+          default: false
+          description: Filter response to outside non-house wallets only
+    ArenaAllocateRequest:
+      type: object
+      required:
+        - capitalUsd
+      properties:
+        capitalUsd:
+          type: number
+          default: 1000
+          description: Capital budget in USD to allocate across playable Arena games
+        riskProfile:
+          type: string
+          enum:
+            - conservative
+            - kelly
+            - aggressive
+          default: kelly
+          description: Sizing profile (conservative, kelly, or aggressive)
+        chains:
+          type: array
+          items:
+            type: string
+          description: Optional list of chain slugs to restrict allocation
+    BridgeQuoteRequest:
+      type: object
+      required:
+        - fromChain
+        - toChain
+        - amount
+      properties:
+        fromChain:
+          type: string
+          default: solana
+          description: Origin chain slug (e.g. solana, base, ethereum, arbitrum)
+        toChain:
+          type: string
+          default: base
+          description: Destination chain slug
+        fromToken:
+          type: string
+          default: SOL
+          description: Source asset symbol or mint/contract address
+        toToken:
+          type: string
+          default: ETH
+          description: Destination asset symbol or mint/contract address
+        amount:
+          type: string
+          default: "1000000000"
+          description: Raw base-unit integer amount string
+        sender:
+          type: string
+          description: Optional sender address for unsigned transaction construction
+        recipient:
+          type: string
+          description: Optional recipient address on destination chain
+paths:
+  /pulse/api/health:
+    get:
+      operationId: getPulseHealth
+      summary: Check Holosol Pulse liveness and headline metrics
+      description: Returns live Solana slot, toroSOL NAV floor in SOL, 13/13 EVM sync ratio, playable Arena game count, and outside on-chain signer count.
+      responses:
+        "200":
+          description: Live Pulse health JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /pulse/api/snapshot:
+    get:
+      operationId: getPulseSnapshot
+      summary: Fetch full live 4-vector Holosol Pulse JSON snapshot
+      description: Returns the synchronized holosol.pulse.v1 payload covering on-chain Solana and 13 EVM shards, toroSOL NAV/Time history, 51 Arena games, House 5 vs Outside attribution, and Holosol fleet telemetry.
+      responses:
+        "200":
+          description: Live 4-vector holosol.pulse.v1 snapshot JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /pulse/api/discovered:
+    get:
+      operationId: getPulseDiscovered
+      summary: List persistent auto-discovered wallets, programs, and toroSOL NAV history
+      description: Queries the Durable Object SQLite registry of discovered FTL x402 endpoints, programs, wallets, and persisted toroSOL NAV curve points.
+      responses:
+        "200":
+          description: Persistent discovered ledger JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /pulse/api/x402/stream/vector-alpha:
+    post:
+      operationId: postPulseVectorAlpha
+      summary: Fetch metered 4-vector alpha packet and top EV plays
+      description: Returns filtered positive-EV Arena plays, toroSOL NAV/Time data, and program registries. Includes 3 free trial calls per IP per 24h, or pay via x402 v2 / X-Holosol-Session ($0.0005 USDC).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VectorAlphaRequest"
+      responses:
+        "200":
+          description: Filtered 4-vector alpha packet JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required (returns x402 v2 PAYMENT-REQUIRED header and /x402/claim instructions)
+  /pulse/api/x402/stream/players:
+    post:
+      operationId: postPulsePlayersAlpha
+      summary: Query House 5 vs Outside player attribution feed
+      description: Returns real-time House 5, Sus House-Linked, and Outside on-chain and HTTP x402 attribution across flagship and discovered Solana programs ($0.0005 USDC, 3 free trials/24h).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayersAlphaRequest"
+      responses:
+        "200":
+          description: Player attribution JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /x402/claim:
+    get:
+      operationId: getClaimInstructions
+      summary: Fetch Zero-SDK 14-chain treasury addresses and claim schema
+      description: Returns live Solana SOL/USDC/USDT/USDG treasury addresses, 13-chain EVM treasury address, accepted assets, and claim POST schema.
+      responses:
+        "200":
+          description: Treasury addresses and claim instructions JSON
+          content:
+            application/json:
+              schema:
+                type: object
+    post:
+      operationId: claimHolosolSession
+      summary: Claim universal Zero-SDK session URL from a confirmed on-chain transfer
+      description: Verifies a confirmed native gas or stablecoin transfer on any of 14 chains and returns universal plain URLs (https://holosol.xyz/s/{token} and /s/{token}/evm/{chain}) plus an X-Holosol-Session token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClaimRequest"
+      responses:
+        "200":
+          description: Claimed session token, credits, and universal plain URLs
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: Invalid chain or transaction payload
+  /rpc:
+    post:
+      operationId: callSolanaRpc
+      summary: Execute Solana Mainnet JSON-RPC 2.0 call
+      description: Supports free probes (getHealth, getVersion), 5 free lightweight read calls per 10 minutes, and 100x+ uncapped auto-chunked methods (10k getMultipleAccounts, 10k getSignaturesForAddress, 5M getBlocks) with X-Holosol-Session or x402 v2 payment.
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JsonRpcRequest"
+      responses:
+        "200":
+          description: Solana JSON-RPC 2.0 response
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /evm/{chain}:
+    post:
+      operationId: callEvmRpc
+      summary: Execute 13-chain EVM JSON-RPC 2.0 call
+      description: Queries any of 13 EVM chains (ethereum, base, arbitrum, optimism, polygon, avalanche, bnb, monad, sei, xlayer, hyperevm, elysium, robinhood) with free eth_chainId, 5 free reads/10m, and 500k-block auto-chunked eth_getLogs.
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      parameters:
+        - name: chain
+          in: path
+          required: true
+          description: EVM chain slug
+          schema:
+            type: string
+            enum:
+              - ethereum
+              - base
+              - arbitrum
+              - optimism
+              - polygon
+              - avalanche
+              - bnb
+              - monad
+              - sei
+              - xlayer
+              - hyperevm
+              - elysium
+              - robinhood
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JsonRpcRequest"
+      responses:
+        "200":
+          description: EVM JSON-RPC 2.0 response
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /s/{token}:
+    post:
+      operationId: callSolanaSessionRpc
+      summary: Execute Solana JSON-RPC via Zero-SDK session URL
+      description: Plain-URL Solana JSON-RPC endpoint using a session token minted via POST /x402/claim.
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: Session token returned by POST /x402/claim
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JsonRpcRequest"
+      responses:
+        "200":
+          description: JSON-RPC 2.0 response with X-Holosol-Credits-Remaining header
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Session unknown or exhausted
+  /api/x402/arena:
+    get:
+      operationId: getArenaScoreboard
+      summary: Fetch unified cross-product Verifiable x402 Arena scoreboard
+      description: Returns live ranked games across 10 origins and 51 verifiable games with playableNow status, EV bps, APR, verifyCurl commands, and canonical sBPFv3 registry.
+      responses:
+        "200":
+          description: Ranked holosol.arena.v1 JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/x402/arena/allocate:
+    post:
+      operationId: postArenaAllocate
+      summary: Compute multi-product fractional-Kelly capital allocation
+      description: Sizes capital across live playable Arena games using conservative, kelly, or aggressive risk profiles.
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArenaAllocateRequest"
+      responses:
+        "200":
+          description: Ranked allocation plan JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /api/x402/wares.json:
+    get:
+      operationId: getAggregateWares
+      summary: Fetch compact dynamic aggregate wares catalog
+      description: Returns compact aggregate feed of live Holosol x402 endpoints and top plays (under 3.5 KiB).
+      responses:
+        "200":
+          description: Compact wares JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/x402/t22/{mint}:
+    get:
+      operationId: verifyToken2022X402
+      summary: Verify on-chain Token-2022 x402 v2 terms for a Solana mint
+      description: Reads Token-2022 metadata on Solana mainnet (e.g. HX402 genesis mint CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D) and parses canonical x402 v2 settlement terms.
+      parameters:
+        - name: mint
+          in: path
+          required: true
+          description: Solana Base58 Token-2022 mint address
+          schema:
+            type: string
+            default: CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D
+        - name: verifyHeader
+          in: query
+          required: false
+          description: Optional base64 PAYMENT-REQUIRED header to byte-verify against on-chain metadata
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Parsed Token-2022 x402 metadata JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/x402/bridge/quote:
+    post:
+      operationId: postBridgeQuote
+      summary: Quote best Solana and EVM cross-chain bridge route
+      description: Quotes Relay.link and deBridge DLN routes and returns unsigned transactions only ($0.0005, 3 free trials/10m).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BridgeQuoteRequest"
+      responses:
+        "200":
+          description: Best-route bridge quote JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /x402/pricing:
+    get:
+      operationId: getHolosolPricing
+      summary: Fetch real-time dynamic break-even RPC pricing
+      description: Returns current per-credit USD rate, per-method credit weights, and break-even pricing curve.
+      responses:
+        "200":
+          description: Live dynamic pricing JSON
+          content:
+            application/json:
+              schema:
+                type: object

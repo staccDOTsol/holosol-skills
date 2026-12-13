@@ -1,0 +1,337 @@
+openapi: 3.0.3
+info:
+  title: FTL 37-DEX Solana LP Firehose & Atomic Composer API
+  description: >-
+    Dify-ready OpenAPI 3.0.3 tool schema for FTL (https://ftl.holosol.xyz): live
+    37-DEX Solana LP firehose, hot pool scanner, token safety auditor, and
+    non-custodial atomic lp-zap v4 Composer returning simulated unsigned V0
+    transactions. Reuse any Holosol session minted at https://holosol.xyz/x402/claim
+    via X-Holosol-Session.
+  version: 1.0.0
+  contact:
+    name: FTL by Holosol
+    url: https://ftl.holosol.xyz
+servers:
+  - url: https://ftl.holosol.xyz
+    description: FTL Production Gateway
+security: []
+components:
+  securitySchemes:
+    HolosolSessionHeader:
+      type: apiKey
+      in: header
+      name: X-Holosol-Session
+      description: Universal hs_... session token minted via POST https://holosol.xyz/x402/claim
+  schemas:
+    HotPoolsRequest:
+      type: object
+      properties:
+        windowHours:
+          type: number
+          default: 6
+          description: Rolling lookback window in hours
+        sort:
+          type: string
+          default: alpha
+          description: Sort mode (e.g. alpha, inflow, velocity)
+        venues:
+          type: array
+          items:
+            type: string
+          description: Optional DEX venue slugs (e.g. meteora-dlmm, raydium-clmm, pumpswap)
+        minInflow:
+          type: number
+          description: Minimum inflow threshold
+        youngOnly:
+          type: boolean
+          default: false
+          description: Restrict to recently created pools
+        excludeFlags:
+          type: array
+          items:
+            type: string
+          description: Risk flags to exclude (e.g. honeypot_fee, ladder, unfunded)
+        limit:
+          type: integer
+          default: 10
+          description: Maximum pools to return
+    LpZapInRequest:
+      type: object
+      required:
+        - owner
+        - mint
+        - amount
+      properties:
+        owner:
+          type: string
+          description: User Solana wallet public key (Base58)
+        mint:
+          type: string
+          description: Target token mint address (Base58)
+        amount:
+          type: string
+          description: Input amount in raw base units (e.g. lamports string)
+        slippageBps:
+          type: integer
+          default: 100
+          description: Slippage tolerance in basis points
+        preference:
+          type: string
+          default: auto
+          description: Venue selection preference
+        venue:
+          type: string
+          description: Optional specific DEX venue slug
+        pool:
+          type: string
+          description: Optional specific pool address
+        transactionVersion:
+          type: string
+          default: "0"
+          description: Solana transaction version ("0" for V0)
+        simulate:
+          type: boolean
+          default: true
+          description: Run live mainnet simulateTransaction before returning unsigned tx
+    ComposerIntentRequest:
+      type: object
+      required:
+        - payer
+        - intent
+      properties:
+        payer:
+          type: string
+          description: Payer Solana wallet public key (Base58)
+        intent:
+          type: string
+          description: Natural-language Solana transaction intent (e.g. wrap 0.01 SOL into wSOL)
+        maxPlans:
+          type: integer
+          default: 3
+          description: Maximum candidate plans to evaluate
+        slippageBps:
+          type: integer
+          default: 100
+          description: Slippage tolerance in basis points
+        simulate:
+          type: boolean
+          default: true
+          description: Live mainnet pre-simulation flag
+        requireAtomic:
+          type: boolean
+          default: true
+          description: Require single-transaction atomic execution
+    AtomicSwapRequest:
+      type: object
+      required:
+        - inputMint
+        - outputMint
+        - amount
+      properties:
+        inputMint:
+          type: string
+          default: So11111111111111111111111111111111111111112
+          description: Input SPL/Token-2022 mint pubkey
+        outputMint:
+          type: string
+          default: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+          description: Output SPL/Token-2022 mint pubkey
+        amount:
+          type: string
+          default: "10000000"
+          description: Raw integer amount string
+        userPublicKey:
+          type: string
+          description: Optional wallet pubkey for unsigned V0 tx build
+        slippageBps:
+          type: integer
+          default: 100
+          description: Slippage tolerance in bps
+        maxHops:
+          type: integer
+          default: 2
+          description: Maximum hop count across 37 DEX venues
+    KellyLpRequest:
+      type: object
+      required:
+        - capitalSol
+      properties:
+        capitalSol:
+          type: number
+          default: 1
+          description: Capital budget in SOL (0.01 to 10000)
+        maxRiskBps:
+          type: integer
+          default: 2500
+          description: Maximum risk cap in bps (500 to 5000)
+        wallet:
+          type: string
+          description: Optional payer pubkey to attach unsigned atomic staging tx
+        buildTx:
+          type: boolean
+          default: false
+          description: Set true with wallet to include unsigned lp-zap v4 transaction
+paths:
+  /api/status:
+    get:
+      operationId: getFtlStatus
+      summary: Fetch FTL 37-DEX stream status and live rates
+      description: Returns active Solana LP lanes, current slot tip, and rolling hourly message/event rates.
+      responses:
+        "200":
+          description: FTL live status JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/venues/solana:
+    get:
+      operationId: getFtlVenues
+      summary: List all 37 indexed Solana LP DEX venues
+      description: Returns canonical program IDs and venue metadata for all 37 indexed Solana DEXs.
+      responses:
+        "200":
+          description: Indexed Solana venues JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/composer/health:
+    get:
+      operationId: getComposerHealth
+      summary: Check lp-zap v4 Composer health and recognized programs
+      description: Returns lp-zap v4 program ID (ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ), fee bps (1 bp), and recognized program map.
+      responses:
+        "200":
+          description: Composer health JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/x402/games:
+    get:
+      operationId: getFtlGames
+      summary: Fetch free FTL verifiable LP capital-game catalog
+      description: Lists live copy-LP, fee-sniper, and Kelly-LP verifiable capital games with pricing and proof commands.
+      responses:
+        "200":
+          description: FTL game catalog JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/x402/pools/hot:
+    post:
+      operationId: scanHotPools
+      summary: Scan hot 37-DEX Solana LP pools by velocity and inflow
+      description: Metered x402 v2 endpoint ($0.0002 USDC or X-Holosol-Session) filtering hot Solana pools and excluding risk flags.
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HotPoolsRequest"
+      responses:
+        "200":
+          description: Ranked hot Solana pools JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /api/x402/lp-zap/in:
+    post:
+      operationId: buildLpZapIn
+      summary: Build simulated atomic 1-tx Solana LP zap-in via lp-zap v4
+      description: Non-custodial x402 v2 endpoint ($0.0005 USDC or X-Holosol-Session) returning an unsigned simulated V0 zap-in transaction.
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LpZapInRequest"
+      responses:
+        "200":
+          description: Unsigned simulated V0 zap-in transaction JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /api/x402/composer/intent:
+    post:
+      operationId: compileComposerIntent
+      summary: Compile Solana intent into simulated atomic lp-zap V0 tx
+      description: Plans and simulates an unsigned atomic V0 transaction from natural-language intent ($0.0005 USDC or X-Holosol-Session).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComposerIntentRequest"
+      responses:
+        "200":
+          description: Planned and simulated unsigned V0 transaction JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /api/x402/swap/atomic:
+    post:
+      operationId: buildAtomicSwap
+      summary: Quote and build atomic 37-DEX Solana V0 swap
+      description: Routes 1-hop or 2-hop atomic swaps via lp-zap v4 ($0.0002 USDC or X-Holosol-Session).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AtomicSwapRequest"
+      responses:
+        "200":
+          description: Swap quote and unsigned V0 transaction JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required
+  /api/x402/game/kelly-lp:
+    post:
+      operationId: computeKellyLp
+      summary: Compute fractional-Kelly Solana LP sizing and optional zap tx
+      description: Sizes Solana LP allocations under maxRiskBps ($0.0006 USDC or X-Holosol-Session).
+      security:
+        - {}
+        - HolosolSessionHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KellyLpRequest"
+      responses:
+        "200":
+          description: Fractional-Kelly LP allocation JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "402":
+          description: Payment Required

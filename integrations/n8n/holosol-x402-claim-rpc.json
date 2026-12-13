@@ -1,0 +1,213 @@
+{
+  "name": "Holosol Zero-SDK x402 Claim & 14-Chain RPC Unlock (HTTP)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b2c3d4e5-0002-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://holosol.xyz/x402/claim",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "b2c3d4e5-0002-4000-8000-000000000002",
+      "name": "Get Treasury & Claim Schema",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-chain",
+              "name": "chain",
+              "value": "solana",
+              "type": "string"
+            },
+            {
+              "id": "assign-txsig",
+              "name": "txSig",
+              "value": "={{ $env.HOLOSOL_CLAIM_TX_SIG || '<REPLACE_WITH_CONFIRMED_SOLANA_TX_SIG>' }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-solana-treasury",
+              "name": "solanaTreasury",
+              "value": "={{ $json.zeroSdkPlainUrl?.solanaSolTreasury || 'EimgziyPcdpPeQArPdAf1FBLh8G4Mtw8payWdEaXn7cv' }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-evm-treasury",
+              "name": "evmTreasury",
+              "value": "={{ $json.zeroSdkPlainUrl?.evmTreasury || '0x8A193833B5a78dB53E70e3a4a4f9bbb5975F3FC1' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0002-4000-8000-000000000003",
+      "name": "Prepare Claim Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://holosol.xyz/x402/claim",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chain: $json.chain, txSig: $json.txSig }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "b2c3d4e5-0002-4000-8000-000000000004",
+      "name": "Claim Universal Plain-URL Session",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.rpcUrl || ('https://holosol.xyz/s/' + $json.sessionToken) }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getSlot\",\"params\":[]}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "b2c3d4e5-0002-4000-8000-000000000005",
+      "name": "Call Solana SuperRPC Session",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://holosol.xyz/s/' + $json.sessionToken + '/evm/base' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_blockNumber\",\"params\":[]}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "b2c3d4e5-0002-4000-8000-000000000006",
+      "name": "Call Base EVM SuperRPC Session",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Treasury & Claim Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Treasury & Claim Schema": {
+      "main": [
+        [
+          {
+            "node": "Prepare Claim Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Claim Payload": {
+      "main": [
+        [
+          {
+            "node": "Claim Universal Plain-URL Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Universal Plain-URL Session": {
+      "main": [
+        [
+          {
+            "node": "Call Solana SuperRPC Session",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call Base EVM SuperRPC Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1.0.0",
+  "meta": {
+    "instanceId": "holosol-skills-x402-claim"
+  },
+  "tags": [
+    {
+      "name": "holosol"
+    },
+    {
+      "name": "x402"
+    },
+    {
+      "name": "rpc"
+    }
+  ]
+}

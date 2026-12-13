@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "holosol-superrpc": {
+      "url": "https://holosol.xyz/mcp",
+      "transport": "streamable-http",
+      "description": "14-chain Solana and EVM SuperRPC, Zero-SDK /x402/claim, unified Arena allocator, bridge quotes, and HX402 Token-2022 verifier"
+    },
+    "holosol-pulse": {
+      "url": "https://holosol.xyz/pulse/mcp",
+      "transport": "streamable-http",
+      "description": "Live 4-vector Holosol Pulse telemetry, toroSOL NAV/Time history, and House 5 vs Outside attribution"
+    },
+    "ftl-composer": {
+      "url": "https://ftl.holosol.xyz/mcp",
+      "transport": "streamable-http",
+      "description": "37-DEX Solana LP firehose, hot pool scanner, and non-custodial atomic lp-zap v4 Composer"
+    },
+    "torosol-games": {
+      "url": "https://torosol.fun/mcp",
+      "transport": "streamable-http",
+      "description": "Monotonic-floor toroSOL Sanctum StakePool, Orca CLMM range math, and verifiable x402 capital games"
+    },
+    "starswar-games": {
+      "url": "https://starswar.holosol.xyz/mcp",
+      "transport": "streamable-http",
+      "description": "Solana mainnet Stars War Last-Bidder-Wins FOMO3D and composable toroSOL dual-yield builders"
+    }
+  }
+}
