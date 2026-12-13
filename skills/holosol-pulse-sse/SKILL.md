@@ -42,7 +42,7 @@ Response headers on Pulse responses also surface live pointers:
 ## Metered Alpha x402 Endpoints ($0.0005 USDC, 3 Free Calls / 24h)
 
 All metered endpoints accept:
-- 3 free trial calls per IP per 24 hours on valid non-empty JSON payloads (`X-Pulse-Trial-Remaining` header).
+- 3 free trial calls per IP per 24 hours on valid non-empty JSON payloads when opting in with `X-Holosol-Trial: 1` (or `X-Pulse-Trial: 1`); bare unpaid POSTs deterministically return `HTTP 402` + x402 v2 `PAYMENT-REQUIRED`.
 - Zero-SDK universal Holosol session via `X-Holosol-Session: <token>` or `Authorization: Bearer <token>` minted at `POST https://holosol.xyz/x402/claim`.
 - Gasless x402 v2 USDC settlement (PayAI / Kobaru / Ultravioleta) to `EimgziyPcdpPeQArPdAf1FBLh8G4Mtw8payWdEaXn7cv` (USDC ATA `GpbdS3gc7c78u9GdYehUiSnTQEoF52wsdXrpXTWa2dXK`).
 
@@ -50,6 +50,7 @@ All metered endpoints accept:
 ```bash
 curl -sS -X POST https://holosol.xyz/pulse/api/x402/stream/vector-alpha \
   -H "Content-Type: application/json" \
+  -H "X-Holosol-Trial: 1" \
   -d '{"minEvBps":100,"includeRegistry":true}'
 ```
 
@@ -57,6 +58,7 @@ curl -sS -X POST https://holosol.xyz/pulse/api/x402/stream/vector-alpha \
 ```bash
 curl -sS -X POST https://holosol.xyz/pulse/api/x402/stream/players \
   -H "Content-Type: application/json" \
+  -H "X-Holosol-Trial: 1" \
   -d '{"includeActivity":true,"onlyOutside":false}'
 ```
 
@@ -64,6 +66,7 @@ curl -sS -X POST https://holosol.xyz/pulse/api/x402/stream/players \
 ```bash
 curl -sS -N -X POST https://holosol.xyz/pulse/api/x402/stream/sse \
   -H "Content-Type: application/json" \
+  -H "X-Holosol-Trial: 1" \
   -d '{"vectors":["onchain","gamestate","holosol","x402","players"],"maxSeconds":30}'
 ```
 

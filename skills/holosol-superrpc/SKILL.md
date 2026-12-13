@@ -18,15 +18,17 @@ Use Holosol (`https://holosol.xyz`) when an agent or developer needs immediate S
 
 ### 1. Free Probes and First-Contact Trial Reads (Zero Payment)
 - Always-free probes (`HTTP 200`, 0 credits): `getHealth`, `getVersion` on `POST https://holosol.xyz/rpc`; `eth_chainId` on `POST https://holosol.xyz/evm/{chain}`.
-- First-contact trial: 5 free lightweight read calls per 10 minutes (`getSlot`, `getBlockHeight`, `getLatestBlockhash`, `getBalance`, `getAccountInfo`, `eth_blockNumber`, `eth_gasPrice`, `eth_getBalance`, `eth_call`). Responses include `X-Holosol-Trial-Remaining: 4..0`; call #6 returns `HTTP 402` with x402 v2 payment terms and `/x402/claim` instructions.
+- First-contact trial: 5 free lightweight read calls per 10 minutes (`getSlot`, `getBlockHeight`, `getLatestBlockhash`, `getBalance`, `getAccountInfo`, `eth_blockNumber`, `eth_gasPrice`, `eth_getBalance`, `eth_call`). Pass `X-Holosol-Trial: 1` to explicitly opt into trial reads (bare unpaid POSTs deterministically return `HTTP 402` with x402 v2 payment terms and `/x402/claim` instructions).
 
 ```bash
 curl -sS -X POST https://holosol.xyz/rpc \
   -H "Content-Type: application/json" \
+  -H "X-Holosol-Trial: 1" \
   -d '{"jsonrpc":"2.0","id":1,"method":"getSlot","params":[]}'
 
 curl -sS -X POST https://holosol.xyz/evm/base \
   -H "Content-Type: application/json" \
+  -H "X-Holosol-Trial: 1" \
   -d '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}'
 ```
 
@@ -65,12 +67,15 @@ Works with unmodified `solana-cli`, `@solana/web3.js`, `@solana/kit`, `viem`, `e
 ### 3. Zero-Dependency Local Proxy & ESM Fetch Drop-In
 - Local proxy (Node 20+, no `npm install`):
   ```bash
-  curl -fsSL https://holosol.xyz/proxy.mjs | node
+  curl -fsSL https://holosol.xyz/proxy.mjs | node --input-type=module
   ```
   Exposes `http://127.0.0.1:8899` (Solana) and `http://127.0.0.1:8545/:chain` (13 EVMs).
-- Hosted ESM module:
+- Hosted ESM module (Node 20+ / Bun download-and-import; direct URL import works in Deno and browsers):
+  ```bash
+  curl -fsSL https://holosol.xyz/fetch.mjs -o holosol-fetch.mjs
+  ```
   ```js
-  import { createHolosolFetch, claimHolosolSession } from "https://holosol.xyz/fetch.mjs";
+  import { createHolosolFetch, claimHolosolSession } from "./holosol-fetch.mjs";
   ```
 
 ### 4. Native x402 v2 Per-Call Payment
@@ -102,7 +107,7 @@ Bare-metal Solana streaming & snapshots:
 - Direct RPC: `https://rpc.holosol.xyz`
 - WebSocket: `wss://rpc.holosol.xyz/ws`
 - Yellowstone gRPC: `https://grpc.holosol.xyz:443`
-- Snapshots manifest: `https://lt1.holosol.xyz/snapshots/latest.json`
+- Snapshots manifest: `https://holosol.xyz/snapshots/latest.json` (bare-metal `chi-1`: `https://chi1.holosol.xyz/snapshots/latest.json`)
 
 ## 100x+ Uncapped Auto-Chunked RPC Limits
 
