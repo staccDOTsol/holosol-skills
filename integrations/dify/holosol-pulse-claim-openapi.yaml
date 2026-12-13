@@ -194,7 +194,7 @@ paths:
     post:
       operationId: postPulseVectorAlpha
       summary: Fetch metered 4-vector alpha packet and top EV plays
-      description: Returns filtered positive-EV Arena plays, toroSOL NAV/Time data, and program registries. Pass X-Holosol-Trial: 1 for 3 free trial calls per IP per 24h, or pay via x402 v2 / X-Holosol-Session ($0.0005 USDC).
+      description: "Returns filtered positive-EV Arena plays, toroSOL NAV/Time data, and program registries. Pass X-Holosol-Trial: 1 for 3 free trial calls per IP per 24h, or pay via x402 v2 / X-Holosol-Session ($0.0005 USDC)."
       security:
         - {}
         - HolosolSessionHeader: []
@@ -217,7 +217,7 @@ paths:
     post:
       operationId: postPulsePlayersAlpha
       summary: Query House 5 vs Outside player attribution feed
-      description: Returns real-time House 5, Sus House-Linked, and Outside on-chain and HTTP x402 attribution across flagship and discovered Solana programs ($0.0005 USDC; pass X-Holosol-Trial: 1 for 3 free trials/24h).
+      description: "Returns real-time House 5, Sus House-Linked, and Outside on-chain and HTTP x402 attribution across flagship and discovered Solana programs ($0.0005 USDC; pass X-Holosol-Trial: 1 for 3 free trials/24h)."
       security:
         - {}
         - HolosolSessionHeader: []
