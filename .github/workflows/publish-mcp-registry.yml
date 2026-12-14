@@ -1,0 +1,32 @@
+name: Publish Official MCP Registry Manifests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.30/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
+          chmod +x ./mcp-publisher
+      - name: Authenticate via GitHub Actions OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish 6 newly revived server manifests
+        run: |
+          for f in \
+            registry/mcp/gameception-games.server.json \
+            registry/mcp/staccstake-fun.server.json \
+            registry/mcp/dcssquared.server.json \
+            registry/mcp/marchbreak-fun.server.json \
+            registry/mcp/tikpump-video.server.json \
+            registry/mcp/wakinggames-zoo.server.json; do
+            echo "=== Publishing $f ==="
+            ./mcp-publisher publish "$f" || true
+          done
