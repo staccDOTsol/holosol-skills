@@ -24,6 +24,8 @@ EXPECTED_SKILLS = [
     "holosol-pulse-sse",
     "ftl-composer-x402",
     "torosol-arena-ev",
+    "torosol-wrap",
+    "aichat-fyi",
 ]
 IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 ALLOWED_IPS = {"127.0.0.1", "0.0.0.0"}

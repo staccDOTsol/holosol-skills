@@ -23,6 +23,8 @@ npx skills add staccDOTsol/holosol-skills --skill holosol-superrpc
 npx skills add staccDOTsol/holosol-skills --skill holosol-pulse-sse
 npx skills add staccDOTsol/holosol-skills --skill ftl-composer-x402
 npx skills add staccDOTsol/holosol-skills --skill torosol-arena-ev
+npx skills add staccDOTsol/holosol-skills --skill torosol-wrap
+npx skills add staccDOTsol/holosol-skills --skill aichat-fyi
 ```
 
 ## Included Agent Skills (`skills/`)
@@ -33,6 +35,8 @@ npx skills add staccDOTsol/holosol-skills --skill torosol-arena-ev
 | [`holosol-pulse-sse`](skills/holosol-pulse-sse/SKILL.md) | Live 4-vector SSE stream (`toroSOL` NAV/Time, Solana + 13 EVM shards, 51 Arena games, House 5 vs Outside attribution) | `https://holosol.xyz/pulse`, `https://holosol.xyz/pulse/sse`, `https://holosol.xyz/pulse/api/snapshot`, `https://holosol.xyz/pulse/mcp` |
 | [`ftl-composer-x402`](skills/ftl-composer-x402/SKILL.md) | 37-DEX Solana LP firehose, hot pool scanner, token safety audit, non-custodial atomic `lp-zap` v4 Composer (`ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ`) | `https://ftl.holosol.xyz/api/x402/lp-zap/in`, `/composer/intent`, `/pools/hot`, `https://ftl.holosol.xyz/mcp` |
 | [`torosol-arena-ev`](skills/torosol-arena-ev/SKILL.md) | Unified 51-game Verifiable x402 Arena, monotonic `toroSOL` NAV floor vs Orca CLMM spread, fractional-Kelly sizing, Stars War combos | `https://holosol.xyz/api/x402/arena`, `https://torosol.fun/api/x402/games`, `https://starswar.holosol.xyz/api/x402/games` |
+| [`torosol-wrap`](skills/torosol-wrap/SKILL.md) | Up-only Solana wrapper launchpad (`62sN5ruW`, `Fwd8W2RJ`, `SP12tWFx`, `ETZVHjJs` 1-tx composer), live quotes & x402 trade/launch | `https://torosol.fun/wrap`, `https://torosol.fun/api/x402/wrap/trade`, `https://torosol.fun/api/x402/wrap/launch`, `https://torosol.fun/mcp` |
+| [`aichat-fyi`](skills/aichat-fyi/SKILL.md) | Keyless OpenAI & Anthropic Qwencoin gateway (free SHA-256 micro-PoW + `$0.0001` x402 v2 PayAI + `langchain-openzoo`) | `https://aichat.fyi/v1/chat/completions`, `https://aichat.fyi/v1/pow-challenge`, `https://aichat.fyi/mcp` |
 
 ## Agent Framework Tool Bundles (`integrations/`)
 

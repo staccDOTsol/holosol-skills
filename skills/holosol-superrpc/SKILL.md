@@ -32,11 +32,19 @@ curl -sS -X POST https://holosol.xyz/evm/base \
   -d '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}'
 ```
 
-### 2. Zero-SDK Universal Plain URL (`POST https://holosol.xyz/x402/claim`)
+### 2. Prepaid USDC / Card API Keys (`https://holosol.xyz/pricing`) & Zero-SDK Claim (`POST /x402/claim`)
 Works with unmodified `solana-cli`, `@solana/web3.js`, `@solana/kit`, `viem`, `ethers`, `cast`, `foundry`, `web3.py`, MetaMask, and Rabby without any x402 SDK.
 
-1. Fetch live treasury addresses and accepted assets:
+- **1-Click Prepaid Packs (`365`-day sliding TTL, `https://holosol.xyz/pricing` / `/#keys`)**:
+  - `$1` Try (`20,000` credits)
+  - `$9` Starter (`180,000` credits)
+  - `$29` Pro (`580,000` credits, `290,000` reads)
+  - `$99` Scale (`1,980,000` credits)
+- **Pay-Per-Call x402 v2**: Every unpaid `POST /rpc` or `POST /evm/{chain}` returns deterministic `HTTP 402` with matching `PAYMENT-REQUIRED` header and JSON body (`exact` `$0.0001` USDC on Solana or Base via PayAI).
+
+1. Fetch live pricing, prepaid packs, treasury addresses, and accepted assets:
    ```bash
+   curl -sS -H "Accept: application/json" https://holosol.xyz/pricing
    curl -sS -H "Accept: application/json" https://holosol.xyz/x402/claim
    ```
 2. Send native gas (`SOL`, `ETH`, `POL`, `AVAX`, `BNB`, `MON`, `SEI`, `OKB`, `HYPE`, `ELS`) or verified stablecoins (`USDC`, `USDT`, `USDG`, or `NOFLOWERS` on Elysium) on any supported chain:
