@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.3",
+  "name": "dcssquared",
+  "display_name": "Dunn Creative Services (dcssquared.com)",
+  "version": "1.0.0",
+  "description": "B2B systems engineering, 242M keys/s Metal kernels, 669 Lean 4 proofs, and $0.05 audit triage.",
+  "author": {
+    "name": "staccDOTsol",
+    "url": "https://github.com/staccDOTsol"
+  },
+  "homepage": "https://dcssquared.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staccDOTsol/holosol-skills"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs",
+        "https://dcssquared.com/mcp"
+      ]
+    }
+  }
+}

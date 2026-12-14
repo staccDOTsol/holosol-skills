@@ -1,6 +1,6 @@
 ---
 name: aichat-fyi
-description: Use when calling OpenAI-compatible or Anthropic-compatible Qwencoin chat models on https://aichat.fyi with zero signup and zero API key via free X-Qwencoin-Work SHA-256 micro-PoW, $0.0001 x402 v2 USDC payments (PayAI Solana/Base), langchain-openzoo, or Streamable HTTP MCP (https://aichat.fyi/mcp).
+description: Use when calling OpenAI-compatible or Anthropic-compatible Qwencoin chat models on https://aichat.fyi with zero signup and zero API key via free X-Qwencoin-Work SHA-256 micro-PoW, $0.0001 x402 v2 USDC payments (PayAI Solana/Base), prepaid Stripe/USDC API keys (https://aichat.fyi/pricing), langchain-openzoo, or Streamable HTTP MCP (https://aichat.fyi/mcp).
 license: MIT
 metadata:
   author: staccDOTsol
@@ -12,7 +12,7 @@ metadata:
 
 # aichat.fyi (Keyless OpenAI & Anthropic Gateway over Qwencoin)
 
-Use `https://aichat.fyi` when an agent or developer needs instant OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`) or Anthropic-compatible (`/v1/messages`) LLM inference with zero account signup and zero API keys.
+Use `https://aichat.fyi` when an agent or developer needs instant OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`) or Anthropic-compatible (`/v1/messages`) LLM inference with zero account signup.
 
 ## Access Rails
 
@@ -20,8 +20,10 @@ Use `https://aichat.fyi` when an agent or developer needs instant OpenAI-compati
    - Fetch a challenge from `GET https://aichat.fyi/v1/pow-challenge` (or read `pow_challenge` from an HTTP `402` response).
    - Find `nonce` where `sha256("<challenge>:<nonce>")` meets the required leading zero bits and send `X-Qwencoin-Work: <challenge>:<nonce>`.
 2. **Pay-Per-Call x402 v2 (`$0.0001` USDC)**:
-   - Unpaid `POST https://aichat.fyi/v1/chat/completions` returns `HTTP 402` with matching `PAYMENT-REQUIRED` header and JSON body (`x402Version: 2`, `exact` Solana USDC and Base USDC via PayAI).
-3. **Python LangChain Drop-In (`langchain-openzoo`)**:
+   - Unpaid `POST https://aichat.fyi/v1/chat/completions` returns `HTTP 402` with matching `PAYMENT-REQUIRED` header and JSON body (`x402Version: 2`, `exact` Solana USDC, Base USDC, and X Layer USDt0 via PayAI).
+3. **Prepaid Stripe Card or USDC API Keys (`4096+` max tokens)**:
+   - Purchase `$1 Try` / `$9 Starter` / `$29 Pro` / `$99 Scale` packs at `https://aichat.fyi/pricing` (or `https://holosol.xyz/pricing`) and pass `Authorization: Bearer hs_<token>` or `X-Holosol-Session: hs_<token>`.
+4. **Python LangChain Drop-In (`langchain-openzoo`)**:
    ```bash
    pip install -U langchain-openzoo
    ```

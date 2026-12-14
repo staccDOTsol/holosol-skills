@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.staccDOTsol/dcssquared",
+  "title": "Dunn Creative Services Systems & Lean 4 MCP",
+  "description": "B2B systems engineering, 242M keys/s Metal kernels, 669 Lean 4 proofs, and $0.05 audit triage.",
+  "repository": {
+    "url": "https://github.com/staccDOTsol/holosol-skills",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://dcssquared.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dcssquared.com/mcp"
+    }
+  ]
+}

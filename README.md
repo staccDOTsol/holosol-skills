@@ -1,8 +1,8 @@
 # holosol-skills
 
-Production Agent Skills (`SKILL.md`), Dify OpenAPI 3.0.3 schemas, n8n HTTP/MCP workflow templates, and OpenClaw MCP bundles for the [Holosol](https://holosol.xyz) 14-chain SuperRPC, [Holosol Pulse](https://holosol.xyz/pulse) 4-vector SSE hub, [FTL](https://ftl.holosol.xyz) 37-DEX atomic Composer, and [toroSOL](https://torosol.fun) Verifiable x402 Arena.
+Production Agent Skills (`SKILL.md`), Official MCP Registry `2025-12-11` manifests (`registry/mcp/`), Claude Desktop `.mcpb` bundles (`bundles/`), Dify OpenAPI 3.0.3 schemas, n8n HTTP/MCP workflow templates, and OpenClaw MCP configs covering the entire 16-domain live catalogue.
 
-Zero signup, zero API keys, and non-custodial everywhere: start with free probes and trial calls, pay per call over x402 v2, or mint a universal plain-URL session once at [`https://holosol.xyz/x402/claim`](https://holosol.xyz/x402/claim).
+Zero signup and non-custodial everywhere: start with free probes, pay per call over x402 v2, or mint a universal prepaid session key via Stripe Card or USDC at [`https://holosol.xyz/pricing`](https://holosol.xyz/pricing) or [`https://holosol.xyz/x402/claim`](https://holosol.xyz/x402/claim).
 
 ## Quick Install (`npx skills add`)
 
@@ -10,74 +10,57 @@ Zero signup, zero API keys, and non-custodial everywhere: start with free probes
 npx skills add staccDOTsol/holosol-skills
 ```
 
-List skills without installing:
+List all 17 skills without installing:
 
 ```bash
 npx skills add staccDOTsol/holosol-skills --list
 ```
 
-Install an individual skill:
-
-```bash
-npx skills add staccDOTsol/holosol-skills --skill holosol-superrpc
-npx skills add staccDOTsol/holosol-skills --skill holosol-pulse-sse
-npx skills add staccDOTsol/holosol-skills --skill ftl-composer-x402
-npx skills add staccDOTsol/holosol-skills --skill torosol-arena-ev
-npx skills add staccDOTsol/holosol-skills --skill torosol-wrap
-npx skills add staccDOTsol/holosol-skills --skill aichat-fyi
-```
-
-## Included Agent Skills (`skills/`)
+## Included Agent Skills (`skills/`, 17 Skills Across All 16 Live Domains)
 
 | Skill | Focus | Primary Live Endpoints |
 | --- | --- | --- |
-| [`holosol-superrpc`](skills/holosol-superrpc/SKILL.md) | 14-chain Solana + EVM SuperRPC, 100x+ uncapped batching, Zero-SDK `/x402/claim`, bridge quotes, `HX402` T22 verification | `https://holosol.xyz/rpc`, `https://holosol.xyz/evm/{chain}`, `https://holosol.xyz/x402/claim`, `https://holosol.xyz/mcp` |
-| [`holosol-pulse-sse`](skills/holosol-pulse-sse/SKILL.md) | Live 4-vector SSE stream (`toroSOL` NAV/Time, Solana + 13 EVM shards, 51 Arena games, House 5 vs Outside attribution) | `https://holosol.xyz/pulse`, `https://holosol.xyz/pulse/sse`, `https://holosol.xyz/pulse/api/snapshot`, `https://holosol.xyz/pulse/mcp` |
-| [`ftl-composer-x402`](skills/ftl-composer-x402/SKILL.md) | 37-DEX Solana LP firehose, hot pool scanner, token safety audit, non-custodial atomic `lp-zap` v4 Composer (`ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ`) | `https://ftl.holosol.xyz/api/x402/lp-zap/in`, `/composer/intent`, `/pools/hot`, `https://ftl.holosol.xyz/mcp` |
-| [`torosol-arena-ev`](skills/torosol-arena-ev/SKILL.md) | Unified 51-game Verifiable x402 Arena, monotonic `toroSOL` NAV floor vs Orca CLMM spread, fractional-Kelly sizing, Stars War combos | `https://holosol.xyz/api/x402/arena`, `https://torosol.fun/api/x402/games`, `https://starswar.holosol.xyz/api/x402/games` |
-| [`torosol-wrap`](skills/torosol-wrap/SKILL.md) | Up-only Solana wrapper launchpad (`62sN5ruW`, `Fwd8W2RJ`, `SP12tWFx`, `ETZVHjJs` 1-tx composer), live quotes & x402 trade/launch | `https://torosol.fun/wrap`, `https://torosol.fun/api/x402/wrap/trade`, `https://torosol.fun/api/x402/wrap/launch`, `https://torosol.fun/mcp` |
-| [`aichat-fyi`](skills/aichat-fyi/SKILL.md) | Keyless OpenAI & Anthropic Qwencoin gateway (free SHA-256 micro-PoW + `$0.0001` x402 v2 PayAI + `langchain-openzoo`) | `https://aichat.fyi/v1/chat/completions`, `https://aichat.fyi/v1/pow-challenge`, `https://aichat.fyi/mcp` |
+| [`holosol-superrpc`](skills/holosol-superrpc/SKILL.md) | 14-chain Solana + EVM SuperRPC, 100x+ batching, Zero-SDK `/x402/claim`, Stripe prepaid packs, `HX402` verifier | `https://holosol.xyz/rpc`, `https://rpc.holosol.xyz`, `https://holosol.xyz/pricing`, `https://holosol.xyz/mcp` |
+| [`holosol-pulse-sse`](skills/holosol-pulse-sse/SKILL.md) | Live 4-vector SSE stream (`toroSOL` NAV/Time, Solana + 13 EVM shards, Arena games, attribution) | `https://holosol.xyz/pulse`, `https://holosol.xyz/pulse/sse`, `https://holosol.xyz/pulse/mcp` |
+| [`ftl-composer-x402`](skills/ftl-composer-x402/SKILL.md) | 37-DEX Solana LP firehose, hot pool scanner, token safety audit, atomic `lp-zap` v4 Composer | `https://ftl.holosol.xyz/api/x402/lp-zap/in`, `/pools/hot`, `https://ftl.holosol.xyz/mcp` |
+| [`torosol-arena-ev`](skills/torosol-arena-ev/SKILL.md) | Unified Verifiable x402 Arena, monotonic `toroSOL` NAV floor vs Orca CLMM spread, fractional-Kelly sizing | `https://holosol.xyz/api/x402/arena`, `https://torosol.fun/api/x402/games` |
+| [`torosol-wrap`](skills/torosol-wrap/SKILL.md) | Up-only Solana wrapper launchpad (`62sN5ruW`, `Fwd8W2RJ`, `SP12tWFx`, `ETZVHjJs` 1-tx composer) | `https://torosol.fun/wrap`, `https://torosol.fun/api/x402/wrap/trade`, `https://torosol.fun/mcp` |
+| [`aichat-fyi`](skills/aichat-fyi/SKILL.md) | Keyless OpenAI & Anthropic Qwencoin gateway (free micro-PoW, `$0.0001` x402 v2, prepaid `hs_*` keys) | `https://aichat.fyi/v1/chat/completions`, `https://aichat.fyi/pricing`, `https://aichat.fyi/mcp` |
+| [`gameception-games`](skills/gameception-games/SKILL.md) | Games-Inside-Games verifiable meta-arena aggregating Wave 0, Qwencoin QWork/1, and Holosol combos | `https://gameception.games/api/x402/games`, `/api/x402/game/meta-allocator`, `https://gameception.games/mcp` |
+| [`staccstake-fun`](skills/staccstake-fun/SKILL.md) | Unified `toroSOL` & `stacSOL` Sanctum `SP12tWFx` StakePool hub, 0% NAV mint Blinks, stake-carry EV | `https://staccstake.fun/api/x402/stake-carry`, `/actions.json`, `https://staccstake.fun/mcp` |
+| [`dcssquared-b2b`](skills/dcssquared-b2b/SKILL.md) | Dunn Creative Services firewalled B2B systems, `242M keys/s` Metal GPU, `669` zero-sorry Lean 4 proofs | `https://dcssquared.com/api/catalog`, `/api/x402/audit-triage`, `https://dcssquared.com/mcp` |
+| [`marchbreak-forensics`](skills/marchbreak-forensics/SKILL.md) | Verified Q1/April 2024 Solana mempool cutover forensic archive (Zenodo DOI `10.5281/zenodo.25105435`) | `https://marchbreak.fun/trace`, `/api/x402/evidence-query`, `https://marchbreak.fun/mcp` |
+| [`tikpump-video`](skills/tikpump-video/SKILL.md) | Live 9:16 Solana launch & Crystal Plum R2 AI trend clip feed, velocity derivatives, launch Blinks | `https://tikpump.video/api/x402/trends-velocity`, `/api/x402/clip-card`, `https://tikpump.video/mcp` |
+| [`wakinggames-zoo`](skills/wakinggames-zoo/SKILL.md) | 10-locus Mendelian phenotyped creature hatchery, D1 arena leaderboards, free eggs, `$0.01` x402 duels | `https://wakinggames.games/api/x402/duel`, `/api/x402/breed`, `https://wakinggames.games/mcp` |
+| [`lping-fun`](skills/lping-fun/SKILL.md) | Solana Orca, Raydium, and Meteora DLMM net fee-APR scanner and 0.01% Gobbler migration arb | `https://lping.fun/api/x402/games`, `/api/x402/game/fee-gobbler`, `https://lping.fun/mcp` |
+| [`staccgoldmine-fun`](skills/staccgoldmine-fun/SKILL.md) | Solana mainnet Kash L2 prediction-market skew EV, slippage-aware Kelly allocator, unsigned play txs | `https://staccgoldmine.fun/api/x402/games`, `/api/x402/game/ev-calc`, `https://staccgoldmine.fun/mcp` |
+| [`noflowers-fyi`](skills/noflowers-fyi/SKILL.md) | Elysium EVM (`99901`) NOFLOWERS games, Hyperliquid x Montra carry, mYIELD vaults, NGU floor vaults | `https://noflowers.fyi/api/x402/games`, `/api/x402/game/carry-mixtape`, `https://noflowers.fyi/mcp` |
+| [`surebets-fun`](skills/surebets-fun/SKILL.md) | Mathematical surebets scanner, deterministic Dutching stake splits, Solana `blender_binary` pm-AMM | `https://surebets.fun/api/x402/games`, `/api/x402/game/dutch-split`, `https://surebets.fun/mcp` |
+| [`starswar-holosol`](skills/starswar-holosol/SKILL.md) | Solana mainnet Stars War FOMO3D snipe bids, early-key harmonic dividends, `toroSOL` dual-yield combos | `https://starswar.holosol.xyz/api/x402/games`, `/api/x402/game/buy-keys`, `https://starswar.holosol.xyz/mcp` |
+
+## Official MCP Registry Manifests (`registry/mcp/`)
+
+13 `io.github.staccDOTsol/*` manifests (plus `xyz.holosol/superrpc` and `xyz.holosol/ftl-composer` = **15 Official MCP Registry servers**) targeting schema `2025-12-11`:
+
+- `aichat-fyi`, `lping-fun`, `noflowers-fyi`, `staccgoldmine`, `starswar-holosol`, `surebets-fun`, `torosol-wrap`
+- `gameception-games`, `staccstake-fun`, `dcssquared`, `marchbreak-fun`, `tikpump-video`, `wakinggames-zoo`
+
+## Desktop `.mcpb` Extension Bundles (`bundles/`, 8 Bundles)
+
+Zero-dependency stdio-to-Streamable-HTTP `.mcpb` bundles ready for one-click Desktop MCP import:
+
+- [`holosol-superrpc.mcpb`](bundles/holosol-superrpc.mcpb), [`ftl-composer.mcpb`](bundles/ftl-composer.mcpb), [`torosol-wrap.mcpb`](bundles/torosol-wrap.mcpb), [`aichat-fyi.mcpb`](bundles/aichat-fyi.mcpb)
+- [`dcssquared.mcpb`](bundles/dcssquared.mcpb), [`gameception.mcpb`](bundles/gameception.mcpb), [`staccstake.mcpb`](bundles/staccstake.mcpb), [`tikpump.mcpb`](bundles/tikpump.mcpb)
 
 ## Agent Framework Tool Bundles (`integrations/`)
 
-### Dify Custom Tools (OpenAPI 3.0.3 YAML)
-See [`integrations/dify/README.md`](integrations/dify/README.md).
-- [`integrations/dify/holosol-pulse-claim-openapi.yaml`](integrations/dify/holosol-pulse-claim-openapi.yaml): `https://holosol.xyz/pulse/api/*`, `https://holosol.xyz/x402/claim`, `/rpc`, `/evm/{chain}`, `/s/{token}`, `/api/x402/arena`, `/api/x402/t22/{mint}`, `/api/x402/bridge/quote`
-- [`integrations/dify/ftl-composer-openapi.yaml`](integrations/dify/ftl-composer-openapi.yaml): FTL 37-DEX LP scanner and atomic `lp-zap` v4 Composer (`https://ftl.holosol.xyz`)
-- [`integrations/dify/torosol-arena-openapi.yaml`](integrations/dify/torosol-arena-openapi.yaml): `toroSOL` NAV state, searcher bounties, and verifiable x402 capital games (`https://torosol.fun`)
-
-### n8n HTTP & MCP Workflows (Importable JSON)
-See [`integrations/n8n/README.md`](integrations/n8n/README.md).
-- [`integrations/n8n/holosol-pulse-monitor-http.json`](integrations/n8n/holosol-pulse-monitor-http.json): 5-minute 4-vector Pulse snapshot and Arena EV monitor
-- [`integrations/n8n/holosol-x402-claim-rpc.json`](integrations/n8n/holosol-x402-claim-rpc.json): Zero-SDK 14-chain `/x402/claim` session unlock into Solana + Base RPC calls
-- [`integrations/n8n/holosol-mcp-agent-workflow.json`](integrations/n8n/holosol-mcp-agent-workflow.json): n8n AI Agent wired to Streamable HTTP MCP servers (`holosol.xyz/mcp`, `holosol.xyz/pulse/mcp`, `ftl.holosol.xyz/mcp`)
-
-### OpenClaw & Universal Streamable HTTP MCP
-See [`integrations/openclaw/README.md`](integrations/openclaw/README.md) and [`integrations/openclaw/mcp-servers.json`](integrations/openclaw/mcp-servers.json).
-
-## Live Discovery Links
-
-- Live 4-Vector Pulse Stream: https://holosol.xyz/pulse
-- Zero-SDK 14-Chain Session Claim: https://holosol.xyz/x402/claim
-- Unified x402 Arena Scoreboard: https://holosol.xyz/api/x402/arena
-- Token-2022 `HX402` Genesis Mint Verification: https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D
-- x402 Manifest: https://holosol.xyz/.well-known/x402.json
-- MCP Manifest: https://holosol.xyz/.well-known/mcp.json
+- **Dify Custom Tools (OpenAPI 3.0.3 YAML)**: [`integrations/dify/README.md`](integrations/dify/README.md)
+- **n8n HTTP & MCP Workflows**: [`integrations/n8n/README.md`](integrations/n8n/README.md)
+- **OpenClaw & Universal Streamable HTTP MCP (17 servers)**: [`integrations/openclaw/mcp-servers.json`](integrations/openclaw/mcp-servers.json)
 
 ## Verification
 
-Run local schema, frontmatter, and hygiene checks:
-
 ```bash
 python3 scripts/verify.py
-```
-
-Include live endpoint smoke checks:
-
-```bash
 python3 scripts/verify.py --live
 ```
-
-## License
-
-MIT. See [`LICENSE`](LICENSE).

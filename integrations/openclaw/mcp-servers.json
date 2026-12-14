@@ -3,7 +3,12 @@
     "holosol-superrpc": {
       "url": "https://holosol.xyz/mcp",
       "transport": "streamable-http",
-      "description": "14-chain Solana and EVM SuperRPC, Zero-SDK /x402/claim, unified Arena allocator, bridge quotes, and HX402 Token-2022 verifier"
+      "description": "14-chain Solana and EVM SuperRPC, Zero-SDK /x402/claim, Stripe prepaid packs, and Arena allocator"
+    },
+    "holosol-rpc-edge": {
+      "url": "https://rpc.holosol.xyz/mcp",
+      "transport": "streamable-http",
+      "description": "Direct high-throughput Solana and 13-chain EVM SuperRPC edge gateway with free OpenRPC discovery"
     },
     "holosol-pulse": {
       "url": "https://holosol.xyz/pulse/mcp",
@@ -15,15 +20,70 @@
       "transport": "streamable-http",
       "description": "37-DEX Solana LP firehose, hot pool scanner, and non-custodial atomic lp-zap v4 Composer"
     },
-    "torosol-games": {
+    "aichat-fyi": {
+      "url": "https://aichat.fyi/mcp",
+      "transport": "streamable-http",
+      "description": "Keyless OpenAI and Anthropic Qwencoin LLM gateway via free micro-PoW, $0.0001 x402, or prepaid keys"
+    },
+    "torosol-wrap": {
       "url": "https://torosol.fun/mcp",
       "transport": "streamable-http",
-      "description": "Monotonic-floor toroSOL Sanctum StakePool, Orca CLMM range math, and verifiable x402 capital games"
+      "description": "Monotonic-floor toroSOL Sanctum StakePool, up-only /wrap launchpad, and verifiable x402 games"
     },
-    "starswar-games": {
+    "lping-fun": {
+      "url": "https://lping.fun/mcp",
+      "transport": "streamable-http",
+      "description": "Real-time Solana Orca, Raydium, and Meteora DLMM LP fee-APR scanner and migration planner"
+    },
+    "staccgoldmine": {
+      "url": "https://staccgoldmine.fun/mcp",
+      "transport": "streamable-http",
+      "description": "Live Solana mainnet Kash L2 prediction-market skew EV, Kelly allocator, and unsigned tx builder"
+    },
+    "noflowers-fyi": {
+      "url": "https://noflowers.fyi/mcp",
+      "transport": "streamable-http",
+      "description": "Elysium EVM (chain 99901) NOFLOWERS verifiable x402 v2 capital games and analytics"
+    },
+    "surebets-fun": {
+      "url": "https://surebets.fun/mcp",
+      "transport": "streamable-http",
+      "description": "Mathematical surebets scanner, deterministic Dutching stake splits, and blender_binary pm-AMM"
+    },
+    "starswar-holosol": {
       "url": "https://starswar.holosol.xyz/mcp",
       "transport": "streamable-http",
       "description": "Solana mainnet Stars War Last-Bidder-Wins FOMO3D and composable toroSOL dual-yield builders"
+    },
+    "gameception-games": {
+      "url": "https://gameception.games/mcp",
+      "transport": "streamable-http",
+      "description": "Games-Inside-Games verifiable meta-arena aggregating Wave 0, Qwencoin, and Holosol combos"
+    },
+    "staccstake-fun": {
+      "url": "https://staccstake.fun/mcp",
+      "transport": "streamable-http",
+      "description": "Unified toroSOL and stacSOL Sanctum StakePool telemetry, 0% NAV Blinks, and stake-carry EV"
+    },
+    "dcssquared": {
+      "url": "https://dcssquared.com/mcp",
+      "transport": "streamable-http",
+      "description": "Dunn Creative Services B2B systems engineering, 242M keys/s GPU kernels, 669 Lean 4 proofs, and audit triage"
+    },
+    "marchbreak-fun": {
+      "url": "https://marchbreak.fun/mcp",
+      "transport": "streamable-http",
+      "description": "Verified Q1 and April 2024 Solana mempool cutover forensic archive and structured evidence queries"
+    },
+    "tikpump-video": {
+      "url": "https://tikpump.video/mcp",
+      "transport": "streamable-http",
+      "description": "Live 9:16 Solana launch feed, trend velocity derivatives, SVG clip cards, and launch Blinks"
+    },
+    "wakinggames-zoo": {
+      "url": "https://wakinggames.games/mcp",
+      "transport": "streamable-http",
+      "description": "10-locus Mendelian phenotyped creature hatchery, D1 leaderboards, free starter eggs, and x402 duels"
     }
   }
 }

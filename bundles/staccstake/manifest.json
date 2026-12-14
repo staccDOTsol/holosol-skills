@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.3",
+  "name": "staccstake",
+  "display_name": "staccstake.fun",
+  "version": "1.0.0",
+  "description": "Unified toroSOL and stacSOL Sanctum StakePool telemetry, 0% NAV Blinks, and stake-carry EV.",
+  "author": {
+    "name": "staccDOTsol",
+    "url": "https://github.com/staccDOTsol"
+  },
+  "homepage": "https://staccstake.fun",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staccDOTsol/holosol-skills"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs",
+        "https://staccstake.fun/mcp"
+      ]
+    }
+  }
+}

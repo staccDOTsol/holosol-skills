@@ -26,6 +26,17 @@ EXPECTED_SKILLS = [
     "torosol-arena-ev",
     "torosol-wrap",
     "aichat-fyi",
+    "gameception-games",
+    "staccstake-fun",
+    "dcssquared-b2b",
+    "marchbreak-forensics",
+    "tikpump-video",
+    "wakinggames-zoo",
+    "lping-fun",
+    "staccgoldmine-fun",
+    "noflowers-fyi",
+    "surebets-fun",
+    "starswar-holosol",
 ]
 IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 ALLOWED_IPS = {"127.0.0.1", "0.0.0.0"}

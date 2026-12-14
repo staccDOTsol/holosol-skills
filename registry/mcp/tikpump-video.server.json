@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.staccDOTsol/tikpump-video",
+  "title": "tikpump.video Solana Launch & Trend Clips MCP",
+  "description": "Live 9:16 Solana launch feed, trend velocity derivatives, SVG clip cards, and launch Blinks.",
+  "repository": {
+    "url": "https://github.com/staccDOTsol/holosol-skills",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://tikpump.video",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tikpump.video/mcp"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.3",
+  "name": "tikpump",
+  "display_name": "tikpump.video",
+  "version": "1.0.0",
+  "description": "Live 9:16 Solana launch feed, trend velocity derivatives, SVG clip cards, and launch Blinks.",
+  "author": {
+    "name": "staccDOTsol",
+    "url": "https://github.com/staccDOTsol"
+  },
+  "homepage": "https://tikpump.video",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staccDOTsol/holosol-skills"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs",
+        "https://tikpump.video/mcp"
+      ]
+    }
+  }
+}

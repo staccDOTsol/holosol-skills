@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.3",
+  "name": "gameception",
+  "display_name": "gameception.games",
+  "version": "1.0.0",
+  "description": "Games-Inside-Games verifiable meta-arena aggregating Wave 0, Qwencoin, and Holosol combos.",
+  "author": {
+    "name": "staccDOTsol",
+    "url": "https://github.com/staccDOTsol"
+  },
+  "homepage": "https://gameception.games",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staccDOTsol/holosol-skills"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs",
+        "https://gameception.games/mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.staccDOTsol/marchbreak-fun",
+  "title": "marchbreak.fun Solana Forensic Evidence MCP",
+  "description": "Verified Q1/April 2024 Solana mempool cutover forensic archive and x402 evidence query MCP.",
+  "repository": {
+    "url": "https://github.com/staccDOTsol/holosol-skills",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://marchbreak.fun",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://marchbreak.fun/mcp"
+    }
+  ]
+}
