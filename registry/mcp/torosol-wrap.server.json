@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.staccDOTsol/torosol-wrap",
+  "title": "toroSOL /wrap Solana Wrapper & Arena MCP",
+  "description": "Up-only Solana wrapper launchpad (/wrap), 1-tx atomic quotes, and verifiable x402 games.",
+  "repository": {
+    "url": "https://github.com/staccDOTsol/holosol-skills",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://torosol.fun/wrap",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://torosol.fun/mcp"
+    }
+  ]
+}

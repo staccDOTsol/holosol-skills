@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.3",
+  "name": "holosol-superrpc",
+  "display_name": "Holosol SuperRPC",
+  "version": "1.0.0",
+  "description": "Zero-key Solana + 13-chain EVM JSON-RPC via x402 v2 and prepaid USDC keys.",
+  "author": {
+    "name": "staccDOTsol",
+    "url": "https://github.com/staccDOTsol"
+  },
+  "homepage": "https://holosol.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staccDOTsol/holosol-skills"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs",
+        "https://holosol.xyz/mcp"
+      ]
+    }
+  }
+}

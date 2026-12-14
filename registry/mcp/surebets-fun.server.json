@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.staccDOTsol/surebets-fun",
+  "title": "surebets.fun Prediction Arbitrage MCP",
+  "description": "Cross-venue prediction market arbitrage scanner and verifiable x402 v2 analytics MCP.",
+  "repository": {
+    "url": "https://github.com/staccDOTsol/holosol-skills",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://surebets.fun",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://surebets.fun/mcp"
+    }
+  ]
+}

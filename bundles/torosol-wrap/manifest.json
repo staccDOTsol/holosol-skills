@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.3",
+  "name": "torosol-wrap",
+  "display_name": "toroSOL /wrap",
+  "version": "1.0.0",
+  "description": "Up-only Solana wrapper launchpad (/wrap), 1-tx atomic quotes, and verifiable games.",
+  "author": {
+    "name": "staccDOTsol",
+    "url": "https://github.com/staccDOTsol"
+  },
+  "homepage": "https://torosol.fun/wrap",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staccDOTsol/holosol-skills"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs",
+        "https://torosol.fun/mcp"
+      ]
+    }
+  }
+}

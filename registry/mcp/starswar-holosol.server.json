@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.staccDOTsol/starswar-holosol",
+  "title": "Stars War Solana x402 Arena MCP",
+  "description": "On-chain Solana FOMO3D round telemetry, toroSOL dual-yield combos, and x402 games MCP.",
+  "repository": {
+    "url": "https://github.com/staccDOTsol/holosol-skills",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://starswar.holosol.xyz",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://starswar.holosol.xyz/mcp"
+    }
+  ]
+}
