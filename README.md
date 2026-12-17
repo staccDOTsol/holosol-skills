@@ -1,3 +1,9 @@
+<a href="https://fullstacc.fun"><img src="https://fullstacc.fun/hero.svg" alt="FullStacc Radio — Night Shift 24/7. Listen live." width="100%"></a>
+
+▶ **[Listen live — FullStacc Radio 24/7](https://fullstacc.fun)** · [Embed the player](https://fullstacc.fun/embed) · [Stream URL](https://fullstacc.fun/stream)
+
+---
+
 # holosol-skills
 
 Production Agent Skills (`SKILL.md`), Official MCP Registry `2025-12-11` manifests (`registry/mcp/`), Claude Desktop `.mcpb` bundles (`bundles/`), Dify OpenAPI 3.0.3 schemas, n8n HTTP/MCP workflow templates, and OpenClaw MCP configs covering the entire 16-domain live catalogue.
